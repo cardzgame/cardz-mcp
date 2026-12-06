@@ -7,6 +7,7 @@ Free, read-only MCP server for graded TCG card data. PSA 10 prices, population, 
 | | |
 |---|---|
 | Endpoint | `https://mcp.cardz.game/mcp` |
+| Version | `1.1.5` |
 | Transport | Streamable HTTP |
 | Authentication | None |
 | Pricing | Free |
@@ -45,7 +46,7 @@ CARDZ MCP is data only. It provides no trading, buying, pack-opening, auction, s
 
 ## Features
 
-1. **Three focused tools** — search cards, read per-printing metrics, explore market-cap rankings.
+1. **Three focused tools** — search cards, read per-printing metrics, explore market-cap rankings, each with standard JSON Schema `inputSchema` and `outputSchema` alongside `structuredContent`.
 2. **Zero authentication** — no API key, no account, no login; connect and query immediately.
 3. **Interactive in-chat view** — MCP Apps-capable hosts (e.g. ChatGPT, Claude) render card artwork, printing selection and price-history controls inline.
 4. **Daily PSA 10 reference prices** — dated USD observations with up to 365 days of history per printing.
@@ -99,6 +100,19 @@ Add to `.vscode/mcp.json` or user settings:
     }
   }
 }
+```
+
+### mcpfs (Linux FUSE)
+
+Mount CARDZ MCP as a read-only filesystem with [openai/mcpfs](https://github.com/openai/mcpfs):
+
+```bash
+mkdir -p /tmp/cardz-mcp
+mcpfs-fusefs mount https://mcp.cardz.game/mcp /tmp/cardz-mcp
+
+# In another terminal:
+/tmp/cardz-mcp/tools/get_market --help
+/tmp/cardz-mcp/tools/get_market --pretty --limit=5
 ```
 
 ## Example prompts
